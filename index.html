@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f6ef" />
+    <title>Habitful — Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Habitful home">Danival<span>.</span></a>
+        <div class="date-block">
+          <span id="today-date">Monday, October 21</span>
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.56-.05-1.1-.15-1.63A7 7 0 0 1 13.63 3.15 9.1 9.1 0 0 0 12 3Z" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR DAILY RHYTHM</p>
+          <h1>Small steps.<br /><em>Lasting change.</em></h1>
+          <p class="hero-copy">Show up for the things that matter, one day at a time.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-label"><span>Today's progress</span><strong id="progress-text">0 of 0</strong></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+          <p id="progress-message">Add a habit to begin your day.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="mini-card">
+          <span>Today's wins</span>
+          <strong id="today-wins">0</strong>
+          <p>Habits completed so far.</p>
+        </article>
+        <article class="mini-card">
+          <span>Perfect run</span>
+          <strong id="perfect-streak">0</strong>
+          <p>Days in a row with every habit done.</p>
+        </article>
+        <article class="momentum-card">
+          <div class="momentum-card-header">
+            <div>
+              <span>Weekly momentum</span>
+              <strong id="weekly-average">0%</strong>
+            </div>
+            <p>Track your completion rhythm over the last seven days.</p>
+          </div>
+          <div class="momentum-chart" id="momentum-chart"></div>
+        </article>
+      </section>
+
+      <section class="week-section" aria-label="This week">
+        <div class="section-heading"><p class="eyebrow">THIS WEEK</p><span id="week-range"></span></div>
+        <div class="week-strip" id="week-strip"></div>
+      </section>
+
+      <section class="habits-section">
+        <div class="section-heading habits-heading">
+          <div><p class="eyebrow">YOUR HABITS</p><h2>Today's focus</h2></div>
+          <div class="section-actions">
+            <label class="sort-label">Sort by
+              <select id="sort-select" aria-label="Sort habits">
+                <option value="streak">Streak</option>
+                <option value="recent">Recent</option>
+                <option value="name">Name</option>
+              </select>
+            </label>
+            <button class="ghost-button" id="reset-day">Reset day</button>
+            <button class="add-button" id="open-modal"><span>+</span> New habit</button>
+          </div>
+        </div>
+        <div id="habit-list" class="habit-list"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon">✦</div>
+          <h3>Make room for a good habit</h3>
+          <p>Start with one tiny promise to yourself.</p>
+          <button class="add-button" id="empty-add"><span>+</span> Create your first habit</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <form class="habit-modal" id="habit-form">
+        <button class="close-button" type="button" id="close-modal" aria-label="Close">×</button>
+        <p class="eyebrow">A FRESH START</p>
+        <h2>Create a habit</h2>
+        <label>Habit name<input id="habit-name" name="name" type="text" maxlength="40" placeholder="e.g. Read for 20 minutes" required autocomplete="off" /></label>
+        <label>Choose a color</label>
+        <div class="color-options" role="radiogroup" aria-label="Habit color">
+          <input type="radio" name="color" id="coral" value="coral" checked><label for="coral" class="color coral" title="Warm coral"></label>
+          <input type="radio" name="color" id="yellow" value="yellow"><label for="yellow" class="color yellow" title="Sunny yellow"></label>
+          <input type="radio" name="color" id="mint" value="mint"><label for="mint" class="color mint" title="Fresh mint"></label>
+          <input type="radio" name="color" id="blue" value="blue"><label for="blue" class="color blue" title="Calm blue"></label>
+          <input type="radio" name="color" id="lilac" value="lilac"><label for="lilac" class="color lilac" title="Soft lilac"></label>
+        </div>
+        <div class="habit-settings">
+          <label>Frequency
+            <select name="frequency" id="habit-frequency">
+              <option value="daily">Daily</option>
+              <option value="weekdays">Weekdays</option>
+              <option value="alternate">Every other day</option>
+            </select>
+          </label>
+          <label class="habit-note">Note
+            <textarea id="habit-note" name="note" rows="2" placeholder="Optional reminder or motivation"></textarea>
+          </label>
+        </div>
+        <button class="save-button" type="submit">Add to my day <span>→</span></button>
+      </form>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
